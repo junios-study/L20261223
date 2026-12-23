@@ -4,6 +4,8 @@ using namespace std;
 
 int main()
 {
+	srand((unsigned int)time(nullptr));
+
 	//Player, Monster
 	int PlayerHP = 100;
 	int MonsterHP = 100;
@@ -11,24 +13,31 @@ int main()
 	int MonsterAttack = 20;
 	int Type = 0;
 
-
 	//GameLoop
-	for (; PlayerHP > 0 || MonsterHP > 0;) //Frame
+	while (PlayerHP > 0 && MonsterHP > 0) //Frame
 	{
 		//Render
 		cout << "Player HP는 " << PlayerHP << "입니다" << endl;
 		cout << "Monster HP는 " << MonsterHP << "입니다" << endl;
-
 
 		cout << "1 : 공격, 2 : 방어 ?" << endl;
 
 		//Input
 		cin >> Type;
 
+		//형변환, casting
+		float PlayerPecent = (float)(rand() % 100 + 1) / 100.0f;
+		float MonsterPecent = (float)(rand() % 100 + 1) / 100.0f;
+
+		//30 * 0.35 = 
 		//Tick
-		MonsterHP -= PlayerAttack;
-		PlayerHP -= MonsterAttack;
+		MonsterHP -= (int)(PlayerAttack * PlayerPecent);
+		PlayerHP -= (int)(MonsterAttack * MonsterPecent);
 	}
+
+	//Render
+	cout << "Player HP는 " << PlayerHP << "입니다" << endl;
+	cout << "Monster HP는 " << MonsterHP << "입니다" << endl;
 
 
 
