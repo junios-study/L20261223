@@ -35,6 +35,13 @@ int main()
 		PlayerHP -= (int)(MonsterAttack * MonsterPecent);
 	}
 
+	PlayerHP = PlayerHP < 0 ? 0 : PlayerHP;
+	MonsterHP = MonsterHP < 0 ? 0 : MonsterHP;
+	//if (PlayerHP < 0)
+	//{
+	//	PlayerHP = 0;
+	//}
+
 	//Render
 	cout << "Player HP는 " << PlayerHP << "입니다" << endl;
 	cout << "Monster HP는 " << MonsterHP << "입니다" << endl;
